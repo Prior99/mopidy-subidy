@@ -1,10 +1,8 @@
 import pathlib
-
-import pkg_resources
-
+from importlib.metadata import version
 from mopidy import config, ext
 
-__version__ = pkg_resources.get_distribution("Mopidy-Subidy").version
+__version__ = version("Mopidy-Subidy")
 
 
 class SubidyExtension(ext.Extension):
@@ -23,6 +21,7 @@ class SubidyExtension(ext.Extension):
         schema["password"] = config.Secret()
         schema["legacy_auth"] = config.Boolean(optional=True)
         schema["api_version"] = config.String(optional=True)
+        schema["cache_ttl"] = config.Integer(optional=True, minimum=0)
         return schema
 
     def setup(self, registry):
